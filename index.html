@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COCA SENSI | A Fórmula Secreta do Capa Perfeito</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter e Orbitron/Bebas Neue para toque gamer & clássico -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Bebas Neue', 'sans-serif'],
+                    },
+                    colors: {
+                        coca: {
+                            red: '#F40009',
+                            darkRed: '#9E0006',
+                            black: '#0D0D0D',
+                            card: '#141416',
+                            silver: '#D1D5DB',
+                            metallic: '#8E9299'
+                        }
+                    },
+                    animation: {
+                        'pulse-glow': 'pulseGlow 2.5s infinite ease-in-out',
+                        'float': 'float 6s ease-in-out infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 15px rgba(244, 0, 9, 0.4), inset 0 0 8px rgba(244, 0, 9, 0.2)' },
+                            '50%': { boxShadow: '0 0 30px rgba(244, 0, 9, 0.85), inset 0 0 15px rgba(244, 0, 9, 0.4)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos customizados para tema Coca-Cola e efeitos Glassmorphism */
+        body {
+            background-color: #0D0D0D;
+            color: #FFFFFF;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(244, 0, 9, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(158, 0, 6, 0.18) 0%, transparent 50%);
+        }
+
+        /* Efeito Glassmorphism com borda metálica/neon */
+        .glass-panel {
+            background: rgba(20, 20, 22, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+        }
+
+        .glass-panel-red {
+            background: linear-gradient(145deg, rgba(28, 12, 14, 0.85), rgba(13, 13, 13, 0.92));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(244, 0, 9, 0.35);
+            box-shadow: 0 15px 40px rgba(244, 0, 9, 0.12);
+        }
+
+        /* Onda clássica inspirada na fita dinâmica da Coca-Cola */
+        .coca-wave-divider {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .coca-wave-divider::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -10%;
+            width: 120%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #F40009, #FFFFFF, #F40009, transparent);
+            opacity: 0.7;
+        }
+
+        /* Gradiente metálico prateado */
+        .metallic-text {
+            background: linear-gradient(180deg, #FFFFFF 0%, #D1D5DB 50%, #71717A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Efeito de bolhas de refrigerante no fundo */
+        #bubbles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -20px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.6), rgba(244, 0, 9, 0.25));
+            box-shadow: 0 0 6px rgba(244, 0, 9, 0.3);
+            animation: rise linear infinite;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) translateX(0) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.65;
+            }
+            50% {
+                transform: translateY(-50vh) translateX(15px) scale(1);
+            }
+            85% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-110vh) translateX(-15px) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Botão Principal com brilho líquido */
+        .btn-coca-glow {
+            background: linear-gradient(135deg, #F40009 0%, #B80007 100%);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .btn-coca-glow::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-coca-glow:hover::before {
+            left: 100%;
+        }
+
+        .btn-coca-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(244, 0, 9, 0.6);
+        }
+
+        .btn-coca-glow:active {
+            transform: translateY(1px);
+        }
+
+        /* Estilo customizado para Toggle Switches e Sliders Coca Sensi */
+        .coca-switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 26px;
+            flex-shrink: 0;
+        }
+        .coca-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .coca-slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: #27272A;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 9999px;
+        }
+        .coca-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #D1D5DB;
+            transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 50%;
+        }
+        .coca-switch input:checked + .coca-slider {
+            background: linear-gradient(135deg, #F40009, #9E0006);
+            border-color: #F40009;
+            box-shadow: 0 0 14px rgba(244, 0, 9, 0.6);
+        }
+        .coca-switch input:checked + .coca-slider:before {
+            transform: translateX(22px);
+            background-color: #FFFFFF;
+        }
+
+        /* Range slider estilizado */
+        input[type="range"].coca-range {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"].coca-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #F40009;
+            border: 2px solid #FFFFFF;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(244, 0, 9, 0.8);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].coca-range::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0D0D0D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F40009;
+        }
+
+        /* Estilos do Painel Flutuante HUD & Bolha */
+        .floating-hud {
+            position: fixed;
+            z-index: 60;
+            touch-action: none;
+            user-select: none;
+        }
+        .floating-bubble {
+            position: fixed;
+            z-index: 60;
+            touch-action: none;
+            user-select: none;
+            animation: pulseGlow 2.2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-coca-red selection:text-white">
+
+    <!-- Container de Bolhas Efervescentes -->
+    <div id="bubbles-container" aria-hidden="true"></div>
+
+    <!-- MODAL DE PERMISSÃO: SOBREPOR A OUTROS APLICATIVOS -->
+    <div id="overlay-permission-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-panel-red max-w-md w-full rounded-3xl p-6 sm:p-7 border border-coca-red/50 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-coca-red to-transparent"></div>
+            
+            <div class="flex items-center gap-3.5 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-coca-red/20 border border-coca-red/50 flex items-center justify-center text-coca-red text-xl shrink-0">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <div>
+                    <span class="text-[10px] font-black uppercase tracking-widest text-coca-red">Permissão do Sistema</span>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-white leading-tight">Sobrepor a outros aplicativos</h3>
+                </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-5">
+                Para exibir o <strong class="text-white">HUD Flutuante Coca Sensi</strong> por cima da tela com atalhos rápidos de <span class="text-coca-red font-semibold">Gerar Sensi</span> e <span class="text-coca-red font-semibold">Auxílio Mira</span>, ative a sobreposição abaixo:
+            </p>
+
+            <!-- Caixa estilo Configuração Android Overlay -->
+            <div class="rounded-2xl p-4 bg-black/60 border border-white/15 flex items-center justify-between gap-3 mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-coca-red to-coca-darkRed flex items-center justify-center text-white font-bold shadow">
+                        <i class="fa-solid fa-droplet text-sm"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-white">Permitir sobreposição</p>
+                        <p id="perm-status-text" class="text-[11px] text-gray-400">Desativado • Toque para autorizar</p>
+                    </div>
+                </div>
+                <label class="coca-switch">
+                    <input type="checkbox" id="perm-overlay-switch">
+                    <span class="coca-slider"></span>
+                </label>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button type="button" id="cancel-overlay-modal" class="flex-1 py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 text-gray-300 font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+                    Cancelar
+                </button>
+                <button type="button" id="confirm-open-hud" disabled class="flex-1 py-3 px-4 rounded-2xl bg-coca-red/30 text-white/40 font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-all cursor-not-allowed flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-up-right-from-square"></i>
+                    <span>Abrir Painel Flutuante</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOLHA FLUTUANTE MINIMIZADA (ARRASTÁVEL) -->
+    <div id="floating-bubble" class="floating-bubble hidden w-14 h-14 rounded-full bg-gradient-to-br from-coca-red via-red-600 to-coca-darkRed border-2 border-white/80 shadow-2xl flex items-center justify-center cursor-grab active:cursor-grabbing" style="top: 110px; right: 20px;" title="Arraste ou clique para abrir o Painel">
+        <div class="relative flex items-center justify-center">
+            <i class="fa-solid fa-droplet text-white text-xl"></i>
+            <span class="absolute -top-2 -right-2.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-black"></span>
+        </div>
+    </div>
+
+    <!-- JANELA FLUTUANTE HUD (ARRASTÁVEL PELO TOPO) -->
+    <div id="floating-hud-panel" class="floating-hud hidden w-72 sm:w-80 rounded-3xl glass-panel-red border-2 border-coca-red/70 shadow-[0_20px_60px_rgba(0,0,0,0.9)] overflow-hidden" style="top: 95px; right: 16px;">
+        <!-- Barra Superior Arrastável -->
+        <div id="hud-drag-handle" class="bg-gradient-to-r from-coca-red via-coca-darkRed to-black px-4 py-3 flex items-center justify-between cursor-grab active:cursor-grabbing border-b border-white/15">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-grip-vertical text-white/70 text-xs"></i>
+                <span class="font-display text-lg tracking-wider text-white leading-none">
+                    COCA <span class="text-gray-200">HUD</span>
+                </span>
+                <span class="px-1.5 py-0.5 rounded bg-black/50 text-[9px] font-black text-emerald-400 uppercase">OVERLAY</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button type="button" id="hud-minimize-btn" class="w-7 h-7 rounded-lg bg-black/40 hover:bg-black/70 text-white flex items-center justify-center transition-colors cursor-pointer" title="Minimizar para bolha">
+                    <i class="fa-solid fa-minus text-xs"></i>
+                </button>
+                <button type="button" id="hud-close-btn" class="w-7 h-7 rounded-lg bg-black/40 hover:bg-red-950 text-white flex items-center justify-center transition-colors cursor-pointer" title="Fechar painel flutuante">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Corpo do HUD Flutuante -->
+        <div class="p-4 space-y-3.5 bg-[#0D0D0D]/90">
+            <!-- Leitura em Tempo Real: Geral & DPI -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <div class="rounded-2xl p-2.5 bg-white/5 border border-white/10 text-center">
+                    <p class="text-[10px] font-bold uppercase text-gray-400">Sensi Geral</p>
+                    <p id="hud-val-geral" class="font-display text-2xl text-coca-red tracking-wider mt-0.5">188</p>
+                </div>
+                <div class="rounded-2xl p-2.5 bg-white/5 border border-white/10 text-center">
+                    <p class="text-[10px] font-bold uppercase text-gray-400">DPI / Cursor</p>
+                    <p id="hud-val-dpi" class="font-display text-xl text-white tracking-wide mt-1">640 DPI</p>
+                </div>
+            </div>
+
+            <!-- Atalho Rápido 1: Gerar Sensi -->
+            <button type="button" id="hud-quick-generate" class="w-full btn-coca-glow py-2.5 px-4 rounded-xl font-extrabold text-white text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg cursor-pointer">
+                <i class="fa-solid fa-snowflake"></i>
+                <span>Gerar Sensi Agora</span>
+            </button>
+
+            <!-- Atalho Rápido 2: Auxílio Mira Sincronizado -->
+            <div class="rounded-2xl p-3 bg-[#1A1A1E] border border-white/10 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-crosshairs text-coca-red text-xs"></i>
+                        <span class="text-xs font-extrabold text-white">Auxílio Mira</span>
+                    </div>
+                    <label class="coca-switch scale-90 origin-right">
+                        <input type="checkbox" id="hud-toggle-aim">
+                        <span class="coca-slider"></span>
+                    </label>
+                </div>
+                <div>
+                    <div class="flex justify-between text-[10px] text-gray-400 mb-1">
+                        <span>Nível de Estabilização</span>
+                        <span id="hud-aim-level-text" class="font-bold text-coca-red">65%</span>
+                    </div>
+                    <input type="range" id="hud-range-aim" min="25" max="100" value="65" class="coca-range">
+                </div>
+            </div>
+
+            <p class="text-[10px] text-center text-gray-500">
+                <i class="fa-solid fa-arrows-up-down-left-right mr-1"></i>Arraste a barra superior para mover na tela
+            </p>
+        </div>
+    </div>
+
+    <!-- Toast de Notificação (Substitui alert) -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-panel-red px-5 py-3.5 rounded-2xl flex items-center gap-3 shadow-2xl border border-coca-red">
+            <div class="w-8 h-8 rounded-full bg-coca-red/20 flex items-center justify-center text-coca-red">
+                <i class="fa-solid fa-check text-sm"></i>
+            </div>
+            <div>
+                <p id="toast-title" class="text-sm font-bold text-white">Copiado com sucesso!</p>
+                <p id="toast-message" class="text-xs text-gray-300">Sensibilidade pronta para colar.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. HEADER MODERNO -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/10 coca-wave-divider">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+            <!-- Logo Estilizada COCA SENSI -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-coca-red to-coca-darkRed flex items-center justify-center shadow-lg shadow-coca-red/30 group-hover:scale-105 transition-transform">
+                    <!-- Ícone de gota e efervescência -->
+                    <i class="fa-solid fa-droplet text-white text-xl"></i>
+                    <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-white animate-ping"></span>
+                    <span class="absolute bottom-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-white/80"></span>
+                </div>
+                <div class="flex flex-col">
+                    <div class="flex items-center gap-2">
+                        <span class="font-display text-3xl tracking-wider text-white leading-none">
+                            COCA <span class="text-coca-red drop-shadow-[0_0_8px_rgba(244,0,9,0.6)]">SENSI</span>
+                        </span>
+                        <span class="px-2 py-0.5 text-[10px] font-extrabold tracking-widest uppercase rounded-full bg-gradient-to-r from-gray-200 via-white to-gray-400 text-black shadow-sm">
+                            PRO EDITION
+                        </span>
+                    </div>
+                    <span class="text-[11px] text-gray-400 font-medium tracking-wide">
+                        <i class="fa-solid fa-snowflake text-coca-red mr-1"></i>Calibração Gelada v4.2
+                    </span>
+                </div>
+            </a>
+
+            <!-- Navegação Rápida / Status -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
+                <a href="#gerador" class="hover:text-coca-red transition-colors">Gerador</a>
+                <a href="#segredos" class="hover:text-coca-red transition-colors">Segredos da Fórmula</a>
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-gray-300">Atualizado OB48+ (0-200)</span>
+                </div>
+            </nav>
+
+            <!-- Ações do Cabeçalho: Botão PAINEL Flutuante + Calibrar -->
+            <div class="flex items-center gap-2.5">
+                <button type="button" id="open-panel-btn" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-coca-red to-coca-darkRed border border-white/25 text-white text-xs font-extrabold uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-coca-red/30 hover:scale-105 transition-all cursor-pointer">
+                    <i class="fa-solid fa-window-restore"></i>
+                    <span>PAINEL</span>
+                </button>
+                <a href="#gerador" class="md:hidden px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-gray-200 text-xs font-bold hover:bg-coca-red hover:text-white transition-colors">
+                    Calibrar
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow relative z-10">
+        
+        <!-- 2. SEÇÃO HERO -->
+        <section class="pt-12 pb-10 sm:pt-16 sm:pb-14 px-4 sm:px-6 text-center max-w-4xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-coca-red/15 border border-coca-red/40 text-coca-red text-xs sm:text-sm font-semibold mb-6 animate-float">
+                <i class="fa-solid fa-fire-flame-curved"></i>
+                <span>Fórmula Exclusiva • Zero Pinadeira • Full Vermelho</span>
+            </div>
+
+            <h1 class="font-display text-5xl sm:text-7xl md:text-8xl tracking-wide uppercase leading-[0.95] mb-5">
+                A Fórmula Secreta do <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-coca-red via-red-500 to-white drop-shadow-[0_4px_20px_rgba(244,0,9,0.45)]">
+                    Capa Perfeito
+                </span>
+            </h1>
+
+            <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8 font-normal">
+                Calibração cirúrgica de sensibilidade <strong class="text-white">(escala 0 a 200)</strong>, DPI e tamanho de botão otimizada para a taxa de resposta da tela do seu <span class="text-coca-red font-semibold">Android</span> ou <span class="text-white font-semibold">iOS</span>. Sinta a mira grudar na cabeça com a refrescância de uma Coca trincando.
+            </p>
+
+            <!-- Mini Badges de Recursos -->
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs sm:text-sm text-gray-300">
+                <div class="flex items-center gap-2 px-4 py-2 rounded-xl glass-panel">
+                    <i class="fa-solid fa-crosshairs text-coca-red"></i>
+                    <span>Escala Oficial 0 - 200</span>
+                </div>
+                <div class="flex items-center gap-2 px-4 py-2 rounded-xl glass-panel">
+                    <i class="fa-solid fa-mobile-screen-button text-gray-200"></i>
+                    <span>Android & iPhone</span>
+                </div>
+                <div class="flex items-center gap-2 px-4 py-2 rounded-xl glass-panel">
+                    <i class="fa-solid fa-bolt text-coca-red"></i>
+                    <span>Cálculo de DPI & Botão</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3 & 4. PAINEL GERADOR INTERATIVO + RESULTADOS -->
+        <section id="gerador" class="px-4 sm:px-6 pb-16 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+                
+                <!-- COLUNA ESQUERDA: PAINEL DE CONFIGURAÇÃO (5 colunas no desktop) -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 relative overflow-hidden">
+                    <!-- Detalhe metálico superior -->
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-coca-red to-transparent"></div>
+                    
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-sliders text-coca-red"></i>
+                                Configurar Fórmula
+                            </h2>
+                            <p class="text-xs text-gray-400 mt-1">Selecione as especificações do seu aparelho</p>
+                        </div>
+                        <span class="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-300">
+                            <i class="fa-solid fa-flask"></i>
+                        </span>
+                    </div>
+
+                    <form id="sensi-form" class="space-y-5">
+                        <!-- 1. Marca / Modelo do Celular -->
+                        <div>
+                            <label for="device-brand" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                                <i class="fa-solid fa-mobile-screen text-coca-red mr-1.5"></i>Marca / Linha do Celular
+                            </label>
+                            <div class="relative">
+                                <select id="device-brand" class="w-full appearance-none bg-[#1A1A1E] border border-white/15 hover:border-coca-red/60 focus:border-coca-red focus:outline-none rounded-2xl px-4 py-3.5 text-sm font-medium text-white transition-colors cursor-pointer">
+                                    <option value="xiaomi">Xiaomi / Poco (MIUI / HyperOS)</option>
+                                    <option value="samsung">Samsung Galaxy (One UI)</option>
+                                    <option value="iphone">iPhone / iOS (Cursor Móvel)</option>
+                                    <option value="motorola">Motorola (Moto G / Edge)</option>
+                                    <option value="realme">Realme / Oppo</option>
+                                    <option value="asus">Asus ROG Phone / Gamer</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
+                                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Modelo Específico / Taxa de Tela (Opcional para precisão) -->
+                        <div>
+                            <label for="refresh-rate" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                                <i class="fa-solid fa-gauge-high text-coca-red mr-1.5"></i>Taxa de Atualização da Tela
+                            </label>
+                            <div class="grid grid-cols-3 gap-2.5" id="hz-selector">
+                                <button type="button" data-hz="60" class="hz-btn py-2.5 px-3 rounded-xl border border-white/15 bg-[#1A1A1E] text-xs font-bold text-gray-300 hover:border-coca-red/50 transition-all">
+                                    60 Hz
+                                </button>
+                                <button type="button" data-hz="90" class="hz-btn py-2.5 px-3 rounded-xl border border-coca-red bg-coca-red/20 text-xs font-bold text-white shadow-[0_0_12px_rgba(244,0,9,0.25)] transition-all">
+                                    90 Hz
+                                </button>
+                                <button type="button" data-hz="120" class="hz-btn py-2.5 px-3 rounded-xl border border-white/15 bg-[#1A1A1E] text-xs font-bold text-gray-300 hover:border-coca-red/50 transition-all">
+                                    120+ Hz
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 3. Estilo de Jogo -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                                <i class="fa-solid fa-gamepad text-coca-red mr-1.5"></i>Estilo de Jogo
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="style-selector">
+                                <button type="button" data-style="rush" class="style-btn p-3 rounded-2xl border border-coca-red bg-coca-red/20 text-left transition-all shadow-[0_0_15px_rgba(244,0,9,0.2)]">
+                                    <div class="text-xs font-extrabold text-white flex items-center justify-between">
+                                        <span>Rushador</span>
+                                        <i class="fa-solid fa-fire text-coca-red"></i>
+                                    </div>
+                                    <p class="text-[10px] text-gray-300 mt-1">1v1 / Movimentação rápida</p>
+                                </button>
+
+                                <button type="button" data-style="x1" class="style-btn p-3 rounded-2xl border border-white/15 bg-[#1A1A1E] text-left hover:border-coca-red/50 transition-all">
+                                    <div class="text-xs font-extrabold text-gray-200 flex items-center justify-between">
+                                        <span>X1 / Apostado</span>
+                                        <i class="fa-solid fa-skull text-gray-400"></i>
+                                    </div>
+                                    <p class="text-[10px] text-gray-400 mt-1">One-tap / Desert & M1014</p>
+                                </button>
+
+                                <button type="button" data-style="camp" class="style-btn p-3 rounded-2xl border border-white/15 bg-[#1A1A1E] text-left hover:border-coca-red/50 transition-all">
+                                    <div class="text-xs font-extrabold text-gray-200 flex items-center justify-between">
+                                        <span>Camp / Full</span>
+                                        <i class="fa-solid fa-trophy text-gray-400"></i>
+                                    </div>
+                                    <p class="text-[10px] text-gray-400 mt-1">Controle de mira 2x/4x</p>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 4. Velocidade do Ponteiro / DPI -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                                <i class="fa-solid fa-arrow-pointer text-coca-red mr-1.5"></i>Velocidade do Ponteiro / Nível DPI
+                            </label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="dpi-selector">
+                                <button type="button" data-dpi="baixa" class="dpi-btn py-2.5 px-2 rounded-xl border border-white/15 bg-[#1A1A1E] text-xs font-bold text-gray-300 hover:border-coca-red/50 transition-all">
+                                    Baixa
+                                </button>
+                                <button type="button" data-dpi="media" class="dpi-btn py-2.5 px-2 rounded-xl border border-white/15 bg-[#1A1A1E] text-xs font-bold text-gray-300 hover:border-coca-red/50 transition-all">
+                                    Média
+                                </button>
+                                <button type="button" data-dpi="alta" class="dpi-btn py-2.5 px-2 rounded-xl border border-coca-red bg-coca-red/20 text-xs font-bold text-white shadow-[0_0_12px_rgba(244,0,9,0.25)] transition-all">
+                                    Alta
+                                </button>
+                                <button type="button" data-dpi="extrema" class="dpi-btn py-2.5 px-2 rounded-xl border border-white/15 bg-[#1A1A1E] text-xs font-bold text-gray-300 hover:border-coca-red/50 transition-all">
+                                    Extrema
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 5. MÓDULOS EXTRAS (BOOSTERS COCA SENSI) -->
+                        <div class="pt-2 border-t border-white/10">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-1.5">
+                                    <i class="fa-solid fa-microchip text-coca-red"></i> Módulos de Otimização
+                                </span>
+                                <span id="active-modules-count" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-gray-300">
+                                    0/3 ATIVOS
+                                </span>
+                            </div>
+
+                            <div class="space-y-3">
+                                <!-- Módulo 1: Otimizar PING -->
+                                <div id="card-mod-ping" class="rounded-2xl p-3.5 bg-[#1A1A1E] border border-white/10 transition-all">
+                                    <div class="flex items-center justify-between gap-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                                                <i class="fa-solid fa-wifi text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <div class="flex items-center gap-2">
+                                                    <h4 class="text-xs sm:text-sm font-extrabold text-white">Otimizar PING</h4>
+                                                    <span id="badge-ping" class="hidden text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">DNS TURBO</span>
+                                                </div>
+                                                <p class="text-[11px] text-gray-400">Estabiliza pacotes e reduz latência (ms)</p>
+                                            </div>
+                                        </div>
+                                        <label class="coca-switch">
+                                            <input type="checkbox" id="toggle-ping">
+                                            <span class="coca-slider"></span>
+                                        </label>
+                                    </div>
+                                    <!-- Opção expandida ao ativar -->
+                                    <div id="ctrl-ping" class="hidden mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2 text-[11px]">
+                                        <span class="text-gray-400 font-medium">Rota de Servidor:</span>
+                                        <div class="flex gap-1.5">
+                                            <button type="button" data-route="sp-br" class="route-btn px-2.5 py-1 rounded-lg bg-coca-red/20 border border-coca-red text-white font-bold">BR-SP (14ms)</button>
+                                            <button type="button" data-route="dns-pro" class="route-btn px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-gray-400 font-bold">1.1.1.1 Gaming</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Módulo 2: Auxílio Mira -->
+                                <div id="card-mod-aim" class="rounded-2xl p-3.5 bg-[#1A1A1E] border border-white/10 transition-all">
+                                    <div class="flex items-center justify-between gap-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-9 h-9 rounded-xl bg-coca-red/15 border border-coca-red/35 flex items-center justify-center text-coca-red">
+                                                <i class="fa-solid fa-crosshairs text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <div class="flex items-center gap-2">
+                                                    <h4 class="text-xs sm:text-sm font-extrabold text-white">Auxílio Mira</h4>
+                                                    <span id="badge-aim" class="hidden text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-coca-red/25 text-coca-red">EIXO Y LOCK</span>
+                                                </div>
+                                                <p class="text-[11px] text-gray-400">Suaviza recuo vertical e evita pinar</p>
+                                            </div>
+                                        </div>
+                                        <label class="coca-switch">
+                                            <input type="checkbox" id="toggle-aim">
+                                            <span class="coca-slider"></span>
+                                        </label>
+                                    </div>
+                                    <!-- Slider de Intensidade -->
+                                    <div id="ctrl-aim" class="hidden mt-3 pt-2.5 border-t border-white/10">
+                                        <div class="flex justify-between text-[11px] mb-1.5">
+                                            <span class="text-gray-400 font-medium">Estabilização de Arraste:</span>
+                                            <span id="val-aim-level" class="font-bold text-coca-red">65% (Equilibrado)</span>
+                                        </div>
+                                        <input type="range" id="range-aim" min="25" max="100" value="65" class="coca-range">
+                                    </div>
+                                </div>
+
+                                <!-- Módulo 3: Virtual Head -->
+                                <div id="card-mod-vhead" class="rounded-2xl p-3.5 bg-[#1A1A1E] border border-white/10 transition-all">
+                                    <div class="flex items-center justify-between gap-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-9 h-9 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-white">
+                                                <i class="fa-solid fa-skull-crossbones text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <div class="flex items-center gap-2">
+                                                    <h4 class="text-xs sm:text-sm font-extrabold text-white">Virtual Head</h4>
+                                                    <span id="badge-vhead" class="hidden text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-white text-black">HEADBOX PRO</span>
+                                                </div>
+                                                <p class="text-[11px] text-gray-400">Calibra ponto de parada na linha da cabeça</p>
+                                            </div>
+                                        </div>
+                                        <label class="coca-switch">
+                                            <input type="checkbox" id="toggle-vhead">
+                                            <span class="coca-slider"></span>
+                                        </label>
+                                    </div>
+                                    <!-- Slider de Precisão Virtual Head -->
+                                    <div id="ctrl-vhead" class="hidden mt-3 pt-2.5 border-t border-white/10">
+                                        <div class="flex justify-between text-[11px] mb-1.5">
+                                            <span class="text-gray-400 font-medium">Altura do Ponto Crítico:</span>
+                                            <span id="val-vhead-level" class="font-bold text-white">80% (Full Red)</span>
+                                        </div>
+                                        <input type="range" id="range-vhead" min="30" max="100" value="80" class="coca-range">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botão Gerar Sensi Gelada -->
+                        <div class="pt-2">
+                            <button type="submit" id="generate-btn" class="w-full btn-coca-glow py-4 px-6 rounded-2xl font-extrabold text-white text-sm sm:text-base uppercase tracking-wider flex items-center justify-center gap-3 shadow-xl cursor-pointer animate-pulse-glow">
+                                <i class="fa-solid fa-snowflake text-lg" id="btn-icon"></i>
+                                <span id="btn-text">GERAR SENSI GELADA</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- COLUNA DIREITA: CARTÃO DE RESULTADOS (7 colunas no desktop) -->
+                <div class="lg:col-span-7 glass-panel-red rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                    <!-- Brilho de fundo no card -->
+                    <div class="absolute -top-24 -right-24 w-56 h-56 bg-coca-red/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <!-- Cabeçalho do Resultado -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-white/10">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-coca-red text-white text-[10px] font-black uppercase tracking-wider">
+                                    FÓRMULA ATIVA
+                                </span>
+                                <span id="result-device-tag" class="text-xs font-semibold text-gray-300">
+                                    Xiaomi / Poco • Rushador • 90Hz
+                                </span>
+                            </div>
+                            <h3 class="text-2xl sm:text-3xl font-display tracking-wide text-white mt-1.5">
+                                CALIBRAÇÃO <span class="text-coca-red">COCA SENSI</span>
+                            </h3>
+                        </div>
+
+                        <!-- Badge de Precisão -->
+                        <div class="flex items-center gap-2.5 bg-black/50 border border-white/10 px-3.5 py-2 rounded-2xl">
+                            <div class="text-right">
+                                <p class="text-[10px] uppercase tracking-wider text-gray-400 font-bold">Taxa de Capa</p>
+                                <p id="headshot-rate" class="text-sm font-black text-emerald-400">98.4% ESTÁVEL</p>
+                            </div>
+                            <div class="w-8 h-8 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-400">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Overlay de Carregamento Efervescente -->
+                    <div id="loading-overlay" class="hidden py-16 flex-col items-center justify-center text-center">
+                        <div class="relative w-16 h-16 mb-4">
+                            <div class="absolute inset-0 rounded-full border-4 border-white/10"></div>
+                            <div class="absolute inset-0 rounded-full border-4 border-t-coca-red border-r-white animate-spin"></div>
+                            <div class="absolute inset-0 flex items-center justify-center text-coca-red">
+                                <i class="fa-solid fa-bottle-droplet text-xl animate-bounce"></i>
+                            </div>
+                        </div>
+                        <p class="font-display text-2xl tracking-wider text-white">GASEIFICANDO SUA MIRA...</p>
+                        <p class="text-xs text-gray-400 mt-1">Calculando eixo Y e resposta de toque do aparelho</p>
+                    </div>
+
+                    <!-- Conteúdo dos Resultados (Barras 0 a 200) -->
+                    <div id="results-content" class="space-y-4">
+                        
+                        <!-- Item 1: Geral -->
+                        <div class="bg-black/40 border border-white/5 rounded-2xl p-3.5 hover:border-coca-red/40 transition-colors">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="text-sm font-bold text-gray-200 flex items-center gap-2">
+                                    <i class="fa-solid fa-crosshairs text-coca-red text-xs"></i> Geral
+                                </span>
+                                <span id="val-geral" class="font-display text-2xl tracking-wider text-white">188</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                <div id="bar-geral" class="h-full bg-gradient-to-r from-coca-darkRed via-coca-red to-white rounded-full transition-all duration-700 ease-out" style="width: 94%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Item 2: Ponto Vermelho -->
+                        <div class="bg-black/40 border border-white/5 rounded-2xl p-3.5 hover:border-coca-red/40 transition-colors">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="text-sm font-bold text-gray-200 flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-dot text-coca-red text-xs"></i> Ponto Vermelho (Red Dot)
+                                </span>
+                                <span id="val-reddot" class="font-display text-2xl tracking-wider text-white">176</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                <div id="bar-reddot" class="h-full bg-gradient-to-r from-coca-darkRed via-coca-red to-white rounded-full transition-all duration-700 ease-out" style="width: 88%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Grid 2 Colunas para Miras 2x e 4x -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Mira 2x -->
+                            <div class="bg-black/40 border border-white/5 rounded-2xl p-3.5 hover:border-coca-red/40 transition-colors">
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <span class="text-sm font-bold text-gray-200">Mira 2x</span>
+                                    <span id="val-2x" class="font-display text-2xl tracking-wider text-white">182</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                    <div id="bar-2x" class="h-full bg-gradient-to-r from-coca-darkRed via-coca-red to-gray-200 rounded-full transition-all duration-700 ease-out" style="width: 91%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Mira 4x -->
+                            <div class="bg-black/40 border border-white/5 rounded-2xl p-3.5 hover:border-coca-red/40 transition-colors">
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <span class="text-sm font-bold text-gray-200">Mira 4x</span>
+                                    <span id="val-4x" class="font-display text-2xl tracking-wider text-white">191</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                    <div id="bar-4x" class="h-full bg-gradient-to-r from-coca-darkRed via-coca-red to-gray-200 rounded-full transition-all duration-700 ease-out" style="width: 95.5%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Grid 2 Colunas para AWM e Olhadinha -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Mira AWM -->
+                            <div class="bg-black/40 border border-white/5 rounded-2xl p-3.5 hover:border-coca-red/40 transition-colors">
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <span class="text-sm font-bold text-gray-200">Mira AWM</span>
+                                    <span id="val-awm" class="font-display text-2xl tracking-wider text-white">94</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                    <div id="bar-awm" class="h-full bg-gradient-to-r from-gray-500 via-gray-300 to-white rounded-full transition-all duration-700 ease-out" style="width: 47%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Olhadinha -->
+                            <div class="bg-black/40 border border-white/5 rounded-2xl p-3.5 hover:border-coca-red/40 transition-colors">
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <span class="text-sm font-bold text-gray-200">Olhadinha</span>
+                                    <span id="val-olhadinha" class="font-display text-2xl tracking-wider text-white">145</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                    <div id="bar-olhadinha" class="h-full bg-gradient-to-r from-gray-500 via-gray-300 to-white rounded-full transition-all duration-700 ease-out" style="width: 72.5%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cards Extras: DPI Sugerida & Tamanho do Botão -->
+                        <div class="grid grid-cols-2 gap-4 pt-2">
+                            <div class="rounded-2xl p-4 bg-gradient-to-br from-white/10 to-white/5 border border-white/15 flex items-center justify-between">
+                                <div>
+                                    <p id="dpi-label" class="text-[11px] font-bold uppercase tracking-wider text-gray-300">DPI Recomendada</p>
+                                    <p id="val-dpi" class="font-display text-3xl text-white tracking-wide mt-0.5">640 DPI</p>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-coca-red/20 border border-coca-red/40 flex items-center justify-center text-coca-red">
+                                    <i class="fa-solid fa-up-down-left-right"></i>
+                                </div>
+                            </div>
+
+                            <div class="rounded-2xl p-4 bg-gradient-to-br from-coca-red/25 to-coca-darkRed/15 border border-coca-red/40 flex items-center justify-between">
+                                <div>
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-gray-200">Botão de Atirar</p>
+                                    <p id="val-button" class="font-display text-3xl text-white tracking-wide mt-0.5">46%</p>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-white">
+                                    <i class="fa-solid fa-fingerprint"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STATUS DOS MÓDULOS & TELEMETRIA DE PING -->
+                        <div class="rounded-2xl p-4 bg-black/60 border border-white/10 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-gray-300 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-coca-red animate-ping"></span>
+                                    Telemetria & Módulos Injetados
+                                </span>
+                                <span id="ping-display" class="text-xs font-mono font-bold text-gray-400">
+                                    PING: <span class="text-white">48ms</span> (Padrão)
+                                </span>
+                            </div>
+
+                            <!-- Badges de status dos 3 módulos -->
+                            <div class="grid grid-cols-3 gap-2 text-center">
+                                <div id="status-pill-ping" class="py-2 px-2 rounded-xl bg-white/5 border border-white/10 transition-all">
+                                    <p class="text-[10px] text-gray-400 font-bold uppercase">Ping Turbo</p>
+                                    <p class="text-xs font-extrabold text-gray-500 mt-0.5">OFF</p>
+                                </div>
+                                <div id="status-pill-aim" class="py-2 px-2 rounded-xl bg-white/5 border border-white/10 transition-all">
+                                    <p class="text-[10px] text-gray-400 font-bold uppercase">Auxílio Mira</p>
+                                    <p class="text-xs font-extrabold text-gray-500 mt-0.5">OFF</p>
+                                </div>
+                                <div id="status-pill-vhead" class="py-2 px-2 rounded-xl bg-white/5 border border-white/10 transition-all">
+                                    <p class="text-[10px] text-gray-400 font-bold uppercase">Virtual Head</p>
+                                    <p class="text-xs font-extrabold text-gray-500 mt-0.5">OFF</p>
+                                </div>
+                            </div>
+
+                            <!-- Mini Console de Log Realista -->
+                            <div id="module-console" class="bg-black/80 rounded-xl p-2.5 border border-white/5 font-mono text-[11px] text-gray-400 leading-relaxed max-h-20 overflow-y-auto">
+                                <div class="text-gray-500">&gt; Sistema Coca Sensi v4.2 pronto. Ative os módulos desejados.</div>
+                            </div>
+                        </div>
+
+                        <!-- 5. BOTÃO COPIAR CONFIGURAÇÕES -->
+                        <div class="pt-3 flex flex-col sm:flex-row gap-3">
+                            <button type="button" id="copy-btn" class="flex-1 py-3.5 px-5 rounded-2xl bg-white text-black hover:bg-gray-200 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition-all shadow-lg cursor-pointer">
+                                <i class="fa-regular fa-copy text-base"></i>
+                                <span>Copiar Configurações</span>
+                            </button>
+                            <button type="button" id="reroll-btn" class="py-3.5 px-5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer" title="Ajustar variação fina">
+                                <i class="fa-solid fa-rotate"></i>
+                                <span class="sm:hidden">Recalibrar</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 6. SEÇÃO DE DICAS RÁPIDAS ("SEGREDOS DA FÓRMULA") -->
+        <section id="segredos" class="px-4 sm:px-6 pb-20 max-w-6xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-coca-red">Domine a Mecânica</span>
+                <h2 class="font-display text-4xl sm:text-5xl tracking-wide text-white mt-1">
+                    SEGREDOS DA <span class="metallic-text">FÓRMULA</span>
+                </h2>
+                <p class="text-sm text-gray-400 max-w-xl mx-auto mt-2">
+                    De nada adianta a sensibilidade perfeita sem a técnica certa. Aplique esses três fundamentos para extrair o máximo da Coca Sensi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Dica 1 -->
+                <div class="glass-panel rounded-3xl p-6 border border-white/10 hover:border-coca-red/50 transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-coca-red/15 border border-coca-red/30 flex items-center justify-center text-coca-red text-xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-white mb-2">Puxada em "J" Curto</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Com sensibilidades altas na escala <strong class="text-gray-200">175 - 195</strong>, não arraste o dedo até o topo da tela. Faça um movimento rápido e curto em formato de "J" ou meia-lua para a mira travar no crânio sem passar da cabeça.
+                    </p>
+                </div>
+
+                <!-- Dica 2 -->
+                <div class="glass-panel rounded-3xl p-6 border border-white/10 hover:border-coca-red/50 transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-white text-xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-display"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-white mb-2">Taxa de Atualização (Hz)</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Telas de <strong class="text-gray-200">90Hz e 120Hz</strong> possuem amostragem de toque muito mais rápida. Ative o modo <span class="text-coca-red font-semibold">Alto FPS</span> nas configurações do jogo para eliminar o atraso de resposta (input lag).
+                    </p>
+                </div>
+
+                <!-- Dica 3 -->
+                <div class="glass-panel rounded-3xl p-6 border border-white/10 hover:border-coca-red/50 transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-coca-red/15 border border-coca-red/30 flex items-center justify-center text-coca-red text-xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-crosshairs"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-white mb-2">Posicionamento na Linha do Peito</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Antes de abrir mira ou atirar, mantenha a mira branca sempre na <strong class="text-gray-200">altura do pescoço/ombro</strong> do adversário. Isso reduz a distância que a mira precisa percorrer até o capa perfeito.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="glass-panel border-t border-white/10 py-8 px-4 sm:px-6 relative z-10">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-coca-red"></span>
+                <span class="font-display text-xl tracking-wider text-white">COCA <span class="text-coca-red">SENSI</span></span>
+                <span class="text-xs text-gray-500">© 2026 • Todos os direitos reservados</span>
+            </div>
+            <p class="text-xs text-gray-500 max-w-md">
+                Ferramenta independente de auxílio de configuração para jogadores. Não possui vínculo oficial com Garena ou The Coca-Cola Company.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT INTERATIVO -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Gerador de Bolhas Efervescentes no Fundo
+            const bubblesContainer = document.getElementById('bubbles-container');
+            const bubbleCount = 26;
+
+            for (let i = 0; i < bubbleCount; i++) {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+                
+                const size = Math.random() * 8 + 3; // 3px a 11px
+                const left = Math.random() * 100; // 0% a 100%
+                const duration = Math.random() * 8 + 6; // 6s a 14s
+                const delay = Math.random() * 10; // 0s a 10s
+
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                bubble.style.left = `${left}%`;
+                bubble.style.animationDuration = `${duration}s`;
+                bubble.style.animationDelay = `${delay}s`;
+
+                bubblesContainer.appendChild(bubble);
+            }
+
+            // 2. Estado da Aplicação
+            const state = {
+                brand: 'xiaomi',
+                brandName: 'Xiaomi / Poco',
+                hz: 90,
+                style: 'rush',
+                styleName: 'Rushador',
+                dpiLevel: 'alta',
+                modules: {
+                    ping: false,
+                    pingRoute: 'BR-SP (14ms)',
+                    aim: false,
+                    aimLevel: 65,
+                    vhead: false,
+                    vheadLevel: 80
+                }
+            };
+
+            // Perfis base por marca (Escala 0 a 200)
+            const brandProfiles = {
+                xiaomi: { base: 184, dpiBase: 620, btnBase: 46, isIOS: false },
+                samsung: { base: 188, dpiBase: 680, btnBase: 48, isIOS: false },
+                iphone: { base: 179, dpiBase: 0, btnBase: 51, isIOS: true },
+                motorola: { base: 191, dpiBase: 720, btnBase: 45, isIOS: false },
+                realme: { base: 185, dpiBase: 640, btnBase: 47, isIOS: false },
+                asus: { base: 176, dpiBase: 580, btnBase: 44, isIOS: false }
+            };
+
+            // Modificadores por estilo de jogo
+            const styleModifiers = {
+                rush: { geral: 6, reddot: 2, m2x: 4, m4x: 2, awm: -5, btn: -2 },
+                x1:   { geral: 10, reddot: 8, m2x: -4, m4x: -6, awm: 10, btn: -4 },
+                camp: { geral: -4, reddot: 4, m2x: 8, m4x: 10, awm: -12, btn: 3 }
+            };
+
+            // Modificadores por nível de DPI
+            const dpiModifiers = {
+                baixa:   { sensiOffset: 10, dpiOffset: -140, iosMode: 'Refinado (35)' },
+                media:   { sensiOffset: 4,  dpiOffset: -60,  iosMode: 'Individual (65)' },
+                alta:    { sensiOffset: 0,  dpiOffset: 40,   iosMode: 'Individual (95)' },
+                extrema: { sensiOffset: -6, dpiOffset: 180,  iosMode: 'Sencillo (120)' }
+            };
+
+            // 3. Seleção de Botões Interativos (Hz, Estilo, DPI)
+            function setupButtonGroup(selector, activeClasses, inactiveClasses, callback) {
+                const buttons = document.querySelectorAll(selector);
+                buttons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        buttons.forEach(b => {
+                            b.classList.remove(...activeClasses);
+                            b.classList.add(...inactiveClasses);
+                        });
+                        btn.classList.remove(...inactiveClasses);
+                        btn.classList.add(...activeClasses);
+                        callback(btn);
+                    });
+                });
+            }
+
+            const activeBtnStyle = ['border-coca-red', 'bg-coca-red/20', 'text-white', 'shadow-[0_0_12px_rgba(244,0,9,0.25)]'];
+            const inactiveBtnStyle = ['border-white/15', 'bg-[#1A1A1E]', 'text-gray-300'];
+
+            setupButtonGroup('.hz-btn', activeBtnStyle, inactiveBtnStyle, (btn) => {
+                state.hz = parseInt(btn.dataset.hz, 10);
+            });
+
+            setupButtonGroup('.style-btn', activeBtnStyle, inactiveBtnStyle, (btn) => {
+                state.style = btn.dataset.style;
+                const names = { rush: 'Rushador', x1: 'X1 / Apostado', camp: 'Camp / Full' };
+                state.styleName = names[state.style];
+            });
+
+            setupButtonGroup('.dpi-btn', activeBtnStyle, inactiveBtnStyle, (btn) => {
+                state.dpiLevel = btn.dataset.dpi;
+            });
+
+            const brandSelect = document.getElementById('device-brand');
+            brandSelect.addEventListener('change', (e) => {
+                state.brand = e.target.value;
+                state.brandName = e.target.options[e.target.selectedIndex].text.split(' (')[0];
+            });
+
+            // 3.1. Controle dos Módulos Extras (Otimizar PING, Auxílio Mira, Virtual Head)
+            const consoleEl = document.getElementById('module-console');
+            function logConsole(message, highlightColor = 'text-gray-300') {
+                const line = document.createElement('div');
+                line.className = highlightColor;
+                const time = new Date().toLocaleTimeString('pt-BR', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                line.textContent = `[${time}] > ${message}`;
+                consoleEl.appendChild(line);
+                consoleEl.scrollTop = consoleEl.scrollHeight;
+            }
+
+            function updateModulesUI() {
+                const count = [state.modules.ping, state.modules.aim, state.modules.vhead].filter(Boolean).length;
+                const countBadge = document.getElementById('active-modules-count');
+                countBadge.textContent = `${count}/3 ATIVOS`;
+                countBadge.className = count > 0
+                    ? 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-coca-red text-white shadow-[0_0_10px_rgba(244,0,9,0.5)]'
+                    : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-gray-300';
+
+                // Atualiza Pill PING
+                const pillPing = document.getElementById('status-pill-ping');
+                const pingDisplay = document.getElementById('ping-display');
+                if (state.modules.ping) {
+                    const simulatedMs = Math.floor(Math.random() * 6) + 12; // 12ms a 17ms
+                    pillPing.className = 'py-2 px-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 transition-all';
+                    pillPing.innerHTML = `<p class="text-[10px] text-emerald-300 font-bold uppercase">Ping Turbo</p><p class="text-xs font-black text-emerald-400 mt-0.5">${simulatedMs}ms ON</p>`;
+                    pingDisplay.innerHTML = `PING: <span class="text-emerald-400 font-black">${simulatedMs}ms</span> (${state.modules.pingRoute})`;
+                } else {
+                    pillPing.className = 'py-2 px-2 rounded-xl bg-white/5 border border-white/10 transition-all';
+                    pillPing.innerHTML = `<p class="text-[10px] text-gray-400 font-bold uppercase">Ping Turbo</p><p class="text-xs font-extrabold text-gray-500 mt-0.5">OFF</p>`;
+                    pingDisplay.innerHTML = `PING: <span class="text-white">48ms</span> (Padrão)`;
+                }
+
+                // Atualiza Pill Auxílio Mira
+                const pillAim = document.getElementById('status-pill-aim');
+                if (state.modules.aim) {
+                    pillAim.className = 'py-2 px-2 rounded-xl bg-coca-red/20 border border-coca-red/50 transition-all';
+                    pillAim.innerHTML = `<p class="text-[10px] text-red-200 font-bold uppercase">Auxílio Mira</p><p class="text-xs font-black text-coca-red mt-0.5">${state.modules.aimLevel}% ON</p>`;
+                } else {
+                    pillAim.className = 'py-2 px-2 rounded-xl bg-white/5 border border-white/10 transition-all';
+                    pillAim.innerHTML = `<p class="text-[10px] text-gray-400 font-bold uppercase">Auxílio Mira</p><p class="text-xs font-extrabold text-gray-500 mt-0.5">OFF</p>`;
+                }
+
+                // Atualiza Pill Virtual Head
+                const pillVhead = document.getElementById('status-pill-vhead');
+                if (state.modules.vhead) {
+                    pillVhead.className = 'py-2 px-2 rounded-xl bg-white/15 border border-white/40 transition-all';
+                    pillVhead.innerHTML = `<p class="text-[10px] text-gray-200 font-bold uppercase">Virtual Head</p><p class="text-xs font-black text-white mt-0.5">${state.modules.vheadLevel}% ON</p>`;
+                } else {
+                    pillVhead.className = 'py-2 px-2 rounded-xl bg-white/5 border border-white/10 transition-all';
+                    pillVhead.innerHTML = `<p class="text-[10px] text-gray-400 font-bold uppercase">Virtual Head</p><p class="text-xs font-extrabold text-gray-500 mt-0.5">OFF</p>`;
+                }
+            }
+
+            // Listeners Toggle PING
+            document.getElementById('toggle-ping').addEventListener('change', (e) => {
+                state.modules.ping = e.target.checked;
+                document.getElementById('ctrl-ping').classList.toggle('hidden', !e.target.checked);
+                document.getElementById('badge-ping').classList.toggle('hidden', !e.target.checked);
+                document.getElementById('card-mod-ping').classList.toggle('border-emerald-500/40', e.target.checked);
+                updateModulesUI();
+                if (e.target.checked) {
+                    logConsole(`Otimizador de PING ativado via rota ${state.modules.pingRoute}.`, 'text-emerald-400');
+                    showToast('Otimizar PING Ativo!', 'Rota de baixa latência aplicada.');
+                } else {
+                    logConsole('Otimizador de PING desativado.', 'text-gray-400');
+                }
+                generateSensitivity(false);
+            });
+
+            // Botões de Rota PING
+            document.querySelectorAll('.route-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.route-btn').forEach(b => {
+                        b.className = 'route-btn px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-gray-400 font-bold';
+                    });
+                    btn.className = 'route-btn px-2.5 py-1 rounded-lg bg-coca-red/20 border border-coca-red text-white font-bold';
+                    state.modules.pingRoute = btn.textContent;
+                    updateModulesUI();
+                    logConsole(`Rota alterada para ${state.modules.pingRoute}.`, 'text-emerald-400');
+                });
+            });
+
+            // Listeners Toggle Auxílio Mira
+            document.getElementById('toggle-aim').addEventListener('change', (e) => {
+                state.modules.aim = e.target.checked;
+                document.getElementById('ctrl-aim').classList.toggle('hidden', !e.target.checked);
+                document.getElementById('badge-aim').classList.toggle('hidden', !e.target.checked);
+                document.getElementById('card-mod-aim').classList.toggle('border-coca-red/50', e.target.checked);
+                // Sincroniza com o HUD flutuante
+                document.getElementById('hud-toggle-aim').checked = e.target.checked;
+                updateModulesUI();
+                if (e.target.checked) {
+                    logConsole(`Auxílio Mira calibrado em ${state.modules.aimLevel}% (Anti-pinadeira).`, 'text-coca-red');
+                    showToast('Auxílio Mira Ativo!', 'Estabilização de eixo Y aplicada.');
+                } else {
+                    logConsole('Auxílio Mira desativado.', 'text-gray-400');
+                }
+                generateSensitivity(false);
+            });
+
+            document.getElementById('range-aim').addEventListener('input', (e) => {
+                state.modules.aimLevel = parseInt(e.target.value, 10);
+                const label = state.modules.aimLevel >= 80 ? 'Máximo' : (state.modules.aimLevel >= 55 ? 'Equilibrado' : 'Suave');
+                document.getElementById('val-aim-level').textContent = `${state.modules.aimLevel}% (${label})`;
+                // Sincroniza slider com o HUD flutuante
+                document.getElementById('hud-range-aim').value = state.modules.aimLevel;
+                document.getElementById('hud-aim-level-text').textContent = `${state.modules.aimLevel}%`;
+                updateModulesUI();
+                generateSensitivity(false);
+            });
+
+            // Listeners Toggle Virtual Head
+            document.getElementById('toggle-vhead').addEventListener('change', (e) => {
+                state.modules.vhead = e.target.checked;
+                document.getElementById('ctrl-vhead').classList.toggle('hidden', !e.target.checked);
+                document.getElementById('badge-vhead').classList.toggle('hidden', !e.target.checked);
+                document.getElementById('card-mod-vhead').classList.toggle('border-white/40', e.target.checked);
+                updateModulesUI();
+                if (e.target.checked) {
+                    logConsole(`Virtual Head ativado: trava de altura em ${state.modules.vheadLevel}%.`, 'text-white');
+                    showToast('Virtual Head Ativo!', 'Ponto crítico de cabeça calibrado.');
+                } else {
+                    logConsole('Virtual Head desativado.', 'text-gray-400');
+                }
+                generateSensitivity(false);
+            });
+
+            document.getElementById('range-vhead').addEventListener('input', (e) => {
+                state.modules.vheadLevel = parseInt(e.target.value, 10);
+                const label = state.modules.vheadLevel >= 75 ? 'Full Red' : (state.modules.vheadLevel >= 50 ? 'Precisão' : 'Leve');
+                document.getElementById('val-vhead-level').textContent = `${state.modules.vheadLevel}% (${label})`;
+                updateModulesUI();
+                generateSensitivity(false);
+            });
+
+            // 4. Lógica de Cálculo e Atualização Visual
+            function clamp(val, min, max) {
+                return Math.max(min, Math.min(max, Math.round(val)));
+            }
+
+            function randomJitter(range = 3) {
+                return Math.floor(Math.random() * (range * 2 + 1)) - range;
+            }
+
+            function generateSensitivity(withLoading = true) {
+                const loadingOverlay = document.getElementById('loading-overlay');
+                const resultsContent = document.getElementById('results-content');
+                const generateBtn = document.getElementById('generate-btn');
+                const btnText = document.getElementById('btn-text');
+                const btnIcon = document.getElementById('btn-icon');
+
+                if (withLoading) {
+                    loadingOverlay.classList.remove('hidden');
+                    loadingOverlay.classList.add('flex');
+                    resultsContent.classList.add('opacity-20', 'pointer-events-none');
+                    btnText.textContent = 'CALIBRANDO...';
+                    btnIcon.classList.add('fa-spin');
+                    generateBtn.disabled = true;
+                }
+
+                const delay = withLoading ? 650 : 120;
+
+                setTimeout(() => {
+                    const profile = brandProfiles[state.brand];
+                    const styleMod = styleModifiers[state.style];
+                    const dpiMod = dpiModifiers[state.dpiLevel];
+                    const hzBonus = state.hz === 120 ? -3 : (state.hz === 90 ? 0 : 4);
+
+                    // Bônus dos Módulos Extras na calibração final
+                    const aimOffset = state.modules.aim ? Math.round((state.modules.aimLevel - 50) * 0.08) : 0;
+                    const vheadOffset = state.modules.vhead ? Math.round(state.modules.vheadLevel * 0.06) : 0;
+
+                    // Cálculo dos valores na escala oficial 0 - 200
+                    const geral = clamp(profile.base + styleMod.geral + dpiMod.sensiOffset + hzBonus + aimOffset + randomJitter(2), 140, 200);
+                    const reddot = clamp(geral - 8 + styleMod.reddot + vheadOffset + randomJitter(2), 130, 200);
+                    const m2x = clamp(geral - 4 + styleMod.m2x + aimOffset + randomJitter(2), 135, 200);
+                    const m4x = clamp(geral + 2 + styleMod.m4x + vheadOffset + randomJitter(2), 140, 200);
+                    const awm = clamp(95 + styleMod.awm + randomJitter(4), 50, 140);
+                    const olhadinha = clamp(145 + randomJitter(8), 100, 185);
+                    const buttonSize = clamp(profile.btnBase + styleMod.btn - (state.modules.vhead ? 1 : 0) + randomJitter(1), 41, 55);
+
+                    // Atualiza DOM com números e barras de progresso
+                    updateStat('geral', geral);
+                    updateStat('reddot', reddot);
+                    updateStat('2x', m2x);
+                    updateStat('4x', m4x);
+                    updateStat('awm', awm);
+                    updateStat('olhadinha', olhadinha);
+
+                    document.getElementById('val-button').textContent = `${buttonSize}%`;
+
+                    const dpiLabel = document.getElementById('dpi-label');
+                    const dpiVal = document.getElementById('val-dpi');
+
+                    if (profile.isIOS) {
+                        dpiLabel.textContent = 'Cursor Móvel (iOS)';
+                        dpiVal.textContent = dpiMod.iosMode;
+                        document.getElementById('hud-val-dpi').textContent = dpiMod.iosMode;
+                    } else {
+                        dpiLabel.textContent = 'DPI Recomendada';
+                        const finalDpi = clamp(profile.dpiBase + dpiMod.dpiOffset + (randomJitter(2) * 10), 411, 960);
+                        dpiVal.textContent = `${finalDpi} DPI`;
+                        document.getElementById('hud-val-dpi').textContent = `${finalDpi} DPI`;
+                    }
+
+                    // Sincroniza Sensi Geral no HUD Flutuante
+                    document.getElementById('hud-val-geral').textContent = geral;
+
+                    // Atualiza Header do Card e Taxa de Capa com bônus dos módulos
+                    document.getElementById('result-device-tag').textContent = `${state.brandName} • ${state.styleName} • ${state.hz}Hz`;
+                    const moduleBonusRate = (state.modules.ping ? 0.5 : 0) + (state.modules.aim ? 0.8 : 0) + (state.modules.vhead ? 0.9 : 0);
+                    const rate = Math.min(99.9, (96.8 + moduleBonusRate + Math.random() * 0.9)).toFixed(1);
+                    document.getElementById('headshot-rate').textContent = `${rate}% ESTÁVEL`;
+
+                    if (withLoading) {
+                        loadingOverlay.classList.add('hidden');
+                        loadingOverlay.classList.remove('flex');
+                        resultsContent.classList.remove('opacity-20', 'pointer-events-none');
+                        btnText.textContent = 'GERAR SENSI GELADA';
+                        btnIcon.classList.remove('fa-spin');
+                        generateBtn.disabled = false;
+                        logConsole(`Fórmula gerada para ${state.brandName} (${state.styleName}).`, 'text-white');
+                    }
+                }, delay);
+            }
+
+            function updateStat(key, value) {
+                const valEl = document.getElementById(`val-${key}`);
+                const barEl = document.getElementById(`bar-${key}`);
+                valEl.textContent = value;
+                const percentage = Math.min(100, Math.max(0, (value / 200) * 100));
+                barEl.style.width = `${percentage}%`;
+            }
+
+            // Submit do formulário
+            document.getElementById('sensi-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                generateSensitivity(true);
+            });
+
+            // Botão de ajuste fino rápido
+            document.getElementById('reroll-btn').addEventListener('click', () => {
+                generateSensitivity(false);
+                showToast('Recalibrado!', 'Ajuste fino aplicado na fórmula.');
+            });
+
+            // 5. Sistema de Copiar Configurações (usando execCommand para compatibilidade total)
+            function showToast(title, message) {
+                const toast = document.getElementById('toast-notification');
+                document.getElementById('toast-title').textContent = title;
+                document.getElementById('toast-message').textContent = message;
+
+                toast.classList.remove('translate-y-24', 'opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('translate-y-24', 'opacity-0');
+                }, 3000);
+            }
+
+            document.getElementById('copy-btn').addEventListener('click', () => {
+                const modulosAtivos = [
+                    `• Otimizar PING: ${state.modules.ping ? `ATIVADO (${state.modules.pingRoute})` : 'DESATIVADO'}`,
+                    `• Auxílio Mira: ${state.modules.aim ? `ATIVADO (${state.modules.aimLevel}%)` : 'DESATIVADO'}`,
+                    `• Virtual Head: ${state.modules.vhead ? `ATIVADO (${state.modules.vheadLevel}%)` : 'DESATIVADO'}`
+                ].join('\n');
+
+                const textoSensi = [
+                    `🥤 COCA SENSI - PRO EDITION (${state.brandName})`,
+                    `🎯 Estilo: ${state.styleName} | Tela: ${state.hz}Hz`,
+                    `━━━━━━━━━━━━━━━━━━━━━━`,
+                    `• Geral: ${document.getElementById('val-geral').textContent}`,
+                    `• Ponto Vermelho: ${document.getElementById('val-reddot').textContent}`,
+                    `• Mira 2x: ${document.getElementById('val-2x').textContent}`,
+                    `• Mira 4x: ${document.getElementById('val-4x').textContent}`,
+                    `• Mira AWM: ${document.getElementById('val-awm').textContent}`,
+                    `• Olhadinha: ${document.getElementById('val-olhadinha').textContent}`,
+                    `━━━━━━━━━━━━━━━━━━━━━━`,
+                    `⚙️ ${document.getElementById('dpi-label').textContent}: ${document.getElementById('val-dpi').textContent}`,
+                    `🔘 Botão de Atirar: ${document.getElementById('val-button').textContent}`,
+                    `━━━━━━━━━━━━━━━━━━━━━━`,
+                    `⚡ MÓDULOS EXTRAS:`,
+                    modulosAtivos
+                ].join('\n');
+
+                const tempTextArea = document.createElement('textarea');
+                tempTextArea.value = textoSensi;
+                tempTextArea.style.position = 'fixed';
+                tempTextArea.style.left = '-9999px';
+                document.body.appendChild(tempTextArea);
+                tempTextArea.select();
+
+                try {
+                    document.execCommand('copy');
+                    showToast('Copiado para a área de transferência!', 'Cole no seu bloco de notas ou WhatsApp.');
+                } catch (err) {
+                    showToast('Erro ao copiar', 'Tente selecionar manualmente.');
+                } finally {
+                    document.body.removeChild(tempTextArea);
+                }
+            });
+
+            // Gera uma sensibilidade inicial ao carregar
+            generateSensitivity(false);
+
+            // =========================================================================
+            // 6. MECÂNICA DO PAINEL FLUTUANTE (SOBREPOR A OUTROS APPS + HUD ARRASTÁVEL)
+            // =========================================================================
+            const overlayModal = document.getElementById('overlay-permission-modal');
+            const permSwitch = document.getElementById('perm-overlay-switch');
+            const permStatusText = document.getElementById('perm-status-text');
+            const confirmOpenHudBtn = document.getElementById('confirm-open-hud');
+            const floatingHud = document.getElementById('floating-hud-panel');
+            const floatingBubble = document.getElementById('floating-bubble');
+            let overlayPermissionGranted = false;
+
+            // Abrir modal de permissão ou restaurar HUD diretamente se já autorizado
+            document.getElementById('open-panel-btn').addEventListener('click', () => {
+                if (overlayPermissionGranted) {
+                    floatingBubble.classList.add('hidden');
+                    floatingHud.classList.remove('hidden');
+                    logConsole('Painel Flutuante HUD restaurado na tela.', 'text-coca-red');
+                } else {
+                    overlayModal.classList.remove('hidden');
+                    overlayModal.classList.add('flex');
+                }
+            });
+
+            // Switch de permissão estilo Android
+            permSwitch.addEventListener('change', (e) => {
+                const allowed = e.target.checked;
+                if (allowed) {
+                    permStatusText.textContent = 'Autorizado • Sobreposição liberada';
+                    permStatusText.className = 'text-[11px] text-emerald-400 font-semibold';
+                    confirmOpenHudBtn.disabled = false;
+                    confirmOpenHudBtn.className = 'flex-1 py-3 px-4 rounded-2xl btn-coca-glow text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg';
+                } else {
+                    permStatusText.textContent = 'Desativado • Toque para autorizar';
+                    permStatusText.className = 'text-[11px] text-gray-400';
+                    confirmOpenHudBtn.disabled = true;
+                    confirmOpenHudBtn.className = 'flex-1 py-3 px-4 rounded-2xl bg-coca-red/30 text-white/40 font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-all cursor-not-allowed flex items-center justify-center gap-2';
+                }
+            });
+
+            document.getElementById('cancel-overlay-modal').addEventListener('click', () => {
+                overlayModal.classList.add('hidden');
+                overlayModal.classList.remove('flex');
+            });
+
+            // Confirmar e abrir HUD Flutuante
+            confirmOpenHudBtn.addEventListener('click', () => {
+                if (!permSwitch.checked) return;
+                overlayPermissionGranted = true;
+                overlayModal.classList.add('hidden');
+                overlayModal.classList.remove('flex');
+                floatingBubble.classList.add('hidden');
+                floatingHud.classList.remove('hidden');
+                logConsole('Permissão de sobreposição concedida. HUD Flutuante ativo.', 'text-emerald-400');
+                showToast('Painel Flutuante Ativo!', 'Arraste pelo topo ou minimize na bolha.');
+            });
+
+            // Minimizar HUD -> Bolha Flutuante
+            document.getElementById('hud-minimize-btn').addEventListener('click', () => {
+                const hudRect = floatingHud.getBoundingClientRect();
+                floatingBubble.style.left = `${Math.min(window.innerWidth - 68, Math.max(12, hudRect.left))}px`;
+                floatingBubble.style.top = `${Math.min(window.innerHeight - 68, Math.max(12, hudRect.top))}px`;
+                floatingBubble.style.right = 'auto';
+                floatingHud.classList.add('hidden');
+                floatingBubble.classList.remove('hidden');
+            });
+
+            // Fechar HUD Flutuante
+            document.getElementById('hud-close-btn').addEventListener('click', () => {
+                floatingHud.classList.add('hidden');
+                floatingBubble.classList.add('hidden');
+                logConsole('Painel Flutuante HUD fechado.', 'text-gray-400');
+            });
+
+            // Atalhos rápidos dentro do HUD Flutuante
+            document.getElementById('hud-quick-generate').addEventListener('click', () => {
+                generateSensitivity(false);
+                logConsole('Nova sensibilidade gerada via atalho do Painel Flutuante.', 'text-white');
+                showToast('Sensi Atualizada via HUD!', `Geral: ${document.getElementById('val-geral').textContent}`);
+            });
+
+            document.getElementById('hud-toggle-aim').addEventListener('change', (e) => {
+                const mainToggle = document.getElementById('toggle-aim');
+                mainToggle.checked = e.target.checked;
+                mainToggle.dispatchEvent(new Event('change'));
+            });
+
+            document.getElementById('hud-range-aim').addEventListener('input', (e) => {
+                const mainRange = document.getElementById('range-aim');
+                mainRange.value = e.target.value;
+                mainRange.dispatchEvent(new Event('input'));
+            });
+
+            // Sistema universal de arraste (Mouse + Touch) para o HUD e para a Bolha
+            function makeDraggable(targetEl, handleEl, onClickWithoutDrag = null) {
+                let isDragging = false;
+                let hasMoved = false;
+                let startX = 0, startY = 0;
+                let initialLeft = 0, initialTop = 0;
+
+                const onStart = (clientX, clientY) => {
+                    isDragging = true;
+                    hasMoved = false;
+                    const rect = targetEl.getBoundingClientRect();
+                    startX = clientX;
+                    startY = clientY;
+                    initialLeft = rect.left;
+                    initialTop = rect.top;
+                    targetEl.style.right = 'auto';
+                    targetEl.style.bottom = 'auto';
+                    targetEl.style.left = `${initialLeft}px`;
+                    targetEl.style.top = `${initialTop}px`;
+                };
+
+                const onMove = (clientX, clientY) => {
+                    if (!isDragging) return;
+                    const dx = clientX - startX;
+                    const dy = clientY - startY;
+                    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+                        hasMoved = true;
+                    }
+                    const maxLeft = window.innerWidth - targetEl.offsetWidth - 8;
+                    const maxTop = window.innerHeight - targetEl.offsetHeight - 8;
+                    const newLeft = Math.max(8, Math.min(maxLeft, initialLeft + dx));
+                    const newTop = Math.max(8, Math.min(maxTop, initialTop + dy));
+                    targetEl.style.left = `${newLeft}px`;
+                    targetEl.style.top = `${newTop}px`;
+                };
+
+                const onEnd = () => {
+                    if (isDragging && !hasMoved && typeof onClickWithoutDrag === 'function') {
+                        onClickWithoutDrag();
+                    }
+                    isDragging = false;
+                };
+
+                // Mouse events
+                handleEl.addEventListener('mousedown', (e) => {
+                    if (e.target.closest('button')) return;
+                    onStart(e.clientX, e.clientY);
+                });
+                window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+                window.addEventListener('mouseup', onEnd);
+
+                // Touch events
+                handleEl.addEventListener('touchstart', (e) => {
+                    if (e.target.closest('button')) return;
+                    const touch = e.touches[0];
+                    onStart(touch.clientX, touch.clientY);
+                }, { passive: true });
+                window.addEventListener('touchmove', (e) => {
+                    if (!isDragging) return;
+                    const touch = e.touches[0];
+                    onMove(touch.clientX, touch.clientY);
+                }, { passive: true });
+                window.addEventListener('touchend', onEnd);
+            }
+
+            // Ativa arraste no topo do HUD e na Bolha Flutuante
+            makeDraggable(floatingHud, document.getElementById('hud-drag-handle'));
+            makeDraggable(floatingBubble, floatingBubble, () => {
+                // Clicar na bolha sem arrastar restaura o painel HUD
+                const bRect = floatingBubble.getBoundingClientRect();
+                floatingHud.style.left = `${Math.min(window.innerWidth - floatingHud.offsetWidth - 12, Math.max(12, bRect.left - 180))}px`;
+                floatingHud.style.top = `${Math.min(window.innerHeight - 320, Math.max(12, bRect.top))}px`;
+                floatingHud.style.right = 'auto';
+                floatingBubble.classList.add('hidden');
+                floatingHud.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
